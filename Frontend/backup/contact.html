@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — hedons</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{sky:{50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e',950:'#082f49'}},fontFamily:{serif:['Fraunces','serif'],sans:['"Plus Jakarta Sans"','sans-serif']}}}};</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Shared site header injected by js/main.js -->
+  <div id="site-header"></div>
+
+  <!-- Contact page hero heading -->
+  <section class="bg-gradient-to-b from-sky-50 to-white py-16 border-b border-sky-100">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8">
+      <span class="section-eyebrow">Get in touch</span>
+      <h1 class="font-serif text-4xl lg:text-6xl mt-3">We're here to help.</h1>
+      <p class="text-slate-600 mt-3 max-w-2xl">Real people answering — usually within a few hours.</p>
+    </div>
+  </section>
+
+  <!-- Contact form and direct support details -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 grid lg:grid-cols-[1fr_400px] gap-12">
+      <form id="contact-form" onsubmit="handleContact(event)" class="bg-white p-6 lg:p-10 rounded-2xl border border-sky-100" novalidate data-testid="contact-form">
+        <h2 class="font-serif text-2xl mb-5">Send us a message</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="field-label" for="cname">Your name</label>
+            <input id="cname" class="field" required data-testid="contact-name" />
+            <p class="field-error" id="err-cname"></p>
+          </div>
+          <div>
+            <label class="field-label" for="cemail">Email</label>
+            <input id="cemail" type="email" class="field" required data-testid="contact-email" />
+            <p class="field-error" id="err-cemail"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="field-label" for="csubject">Topic</label>
+            <select id="csubject" class="field" required data-testid="contact-subject">
+              <option value="">Choose…</option>
+              <option>Order question</option>
+              <option>Returns & exchanges</option>
+              <option>Sizing</option>
+              <option>Wholesale</option>
+              <option>Press</option>
+              <option>Other</option>
+            </select>
+            <p class="field-error" id="err-csubject"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="field-label" for="cmsg">Message</label>
+            <textarea id="cmsg" rows="6" class="field" required data-testid="contact-msg"></textarea>
+            <p class="field-error" id="err-cmsg"></p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-5" data-testid="contact-submit">Send message <i data-lucide="send" style="width:16px;height:16px"></i></button>
+      </form>
+
+      <!-- Showroom, WhatsApp, and email contact cards -->
+      <aside class="space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-sky-100">
+          <h3 class="font-serif text-xl mb-3 flex items-center gap-2"><i data-lucide="map-pin" style="color:#0284c7"></i> Showroom</h3>
+          <p class="text-slate-600 text-sm">Township Market<br/>Lahore, Pakistan</p>
+          <p class="text-xs text-slate-500 mt-2">Open Mon–Sat, 11am–9pm</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-sky-100">
+          <h3 class="font-serif text-xl mb-3 flex items-center gap-2"><i data-lucide="message-circle" style="color:#0284c7"></i> WhatsApp</h3>
+          <p class="text-slate-600 text-sm">+92 (317) 1402093</p>
+          <p class="text-xs text-slate-500 mt-2">Replies within 1–3 hours</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-sky-100">
+          <h3 class="font-serif text-xl mb-3 flex items-center gap-2"><i data-lucide="mail" style="color:#0284c7"></i> Email</h3>
+          <p class="text-slate-600 text-sm">hedonswear@gmail.com</p>
+          <p class="text-xs text-slate-500 mt-2">We answer every email.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Frequently asked questions accordion -->
+  <section class="py-16 bg-white" id="faq">
+    <div class="max-w-3xl mx-auto px-4 lg:px-8">
+      <span class="section-eyebrow">FAQs</span>
+      <h2 class="font-serif text-3xl lg:text-4xl mt-3 mb-8">Quick answers.</h2>
+      <div class="space-y-1">
+        <div class="acc-item open" id="shipping"><button class="acc-head">How long does shipping take? <i data-lucide="chevron-down" style="width:18px;height:18px"></i></button>
+          <div class="acc-body text-sm text-slate-600">2–4 business days across Pakistan. Express next-day in Karachi/Lahore/Islamabad available at checkout.</div>
+        </div>
+        <div class="acc-item" id="returns"><button class="acc-head">What's the return policy? <i data-lucide="chevron-down" style="width:18px;height:18px"></i></button>
+          <div class="acc-body text-sm text-slate-600">14 days from delivery. Items must be unworn with tags. We arrange a free pickup — refund hits your account in 5–7 days.</div>
+        </div>
+        <div class="acc-item" id="size"><button class="acc-head">Sizing: do you fit Pakistani or Western standards? <i data-lucide="chevron-down" style="width:18px;height:18px"></i></button>
+          <div class="acc-body text-sm text-slate-600">Our patterns sit between the two — closer to Western fits with a bit more chest room. Use the size guide on each product page.</div>
+        </div>
+        <div class="acc-item"><button class="acc-head">Do you ship internationally? <i data-lucide="chevron-down" style="width:18px;height:18px"></i></button>
+          <div class="acc-body text-sm text-slate-600">Yes — UAE, UK, USA, Canada and EU. Duties calculated at checkout. 5–9 day delivery via DHL.</div>
+        </div>
+        <div class="acc-item"><button class="acc-head">How do I care for linen? <i data-lucide="chevron-down" style="width:18px;height:18px"></i></button>
+          <div class="acc-body text-sm text-slate-600">Cold machine wash inside-out, hang dry, iron on reverse while slightly damp. Linen softens beautifully with each wash.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared site footer injected by js/main.js -->
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

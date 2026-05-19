@@ -1,0 +1,10 @@
+{
+  "name": "hedons-frontend",
+  "version": "1.0.0",
+  "description": "Static Tailwind and vanilla JavaScript frontend for the Hedons ecommerce project.",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

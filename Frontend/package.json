@@ -1,0 +1,23 @@
+{
+  "name": "hedons-frontend",
+  "version": "1.0.0",
+  "description": "React Router, Tailwind and JSX frontend for the Hedons ecommerce project.",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5500",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5500",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.0.13"
+  }
+}

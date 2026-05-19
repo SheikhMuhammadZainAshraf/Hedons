@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — hedons</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{sky:{50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e',950:'#082f49'}},fontFamily:{serif:['Fraunces','serif'],sans:['"Plus Jakarta Sans"','sans-serif']}}}};</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Shared site header injected by js/main.js -->
+  <div id="site-header"></div>
+
+  <!-- Checkout heading, delivery form, payment options, and order summary -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 lg:px-8">
+      <h1 class="font-serif text-4xl lg:text-5xl mb-2">Checkout</h1>
+      <p class="text-slate-600 mb-8">Almost there — just a few details.</p>
+
+      <!-- Steps -->
+      <div class="flex items-center gap-2 mb-10 max-w-md">
+        <div class="step done"><span class="step-num">1</span><span class="text-sm font-semibold hidden sm:inline">Bag</span></div>
+        <div class="step-bar" style="background:#0284c7"></div>
+        <div class="step active"><span class="step-num">2</span><span class="text-sm font-semibold hidden sm:inline">Delivery</span></div>
+        <div class="step-bar"></div>
+        <div class="step"><span class="step-num">3</span><span class="text-sm font-semibold hidden sm:inline">Confirm</span></div>
+      </div>
+
+      <!-- Empty checkout state shown when the cart has no items -->
+      <div id="co-empty" style="display:none" class="text-center py-20 bg-white rounded-2xl border border-sky-100">
+        <p class="font-serif text-2xl">Your bag is empty</p>
+        <a href="shop.html" class="btn btn-primary mt-4">Browse the shop</a>
+      </div>
+
+      <div id="co-form-wrap" class="grid lg:grid-cols-[1fr_400px] gap-8">
+        <form id="checkout-form" onsubmit="placeOrder(event)" class="space-y-8" novalidate>
+          <!-- Contact -->
+          <div class="bg-white p-6 lg:p-8 rounded-2xl border border-sky-100">
+            <h3 class="font-serif text-2xl mb-5">Contact</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="firstName">First name</label>
+                <input id="firstName" class="field" required data-testid="firstName" autocomplete="given-name" />
+                <p class="field-error" id="err-firstName"></p>
+              </div>
+              <div>
+                <label class="field-label" for="lastName">Last name</label>
+                <input id="lastName" class="field" required data-testid="lastName" autocomplete="family-name" />
+                <p class="field-error" id="err-lastName"></p>
+              </div>
+              <div>
+                <label class="field-label" for="email">Email</label>
+                <input id="email" type="email" class="field" required data-testid="email" autocomplete="email" />
+                <p class="field-error" id="err-email"></p>
+              </div>
+              <div>
+                <label class="field-label" for="phone">Phone</label>
+                <input id="phone" type="tel" class="field" required data-testid="phone" autocomplete="tel" placeholder="03xx xxxxxxx" />
+                <p class="field-error" id="err-phone"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <div class="bg-white p-6 lg:p-8 rounded-2xl border border-sky-100">
+            <h3 class="font-serif text-2xl mb-5">Delivery address</h3>
+            <div class="space-y-4">
+              <div>
+                <label class="field-label" for="address">Street address</label>
+                <input id="address" class="field" required data-testid="address" autocomplete="street-address" placeholder="House #, Street, Area" />
+                <p class="field-error" id="err-address"></p>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="field-label" for="city">City</label>
+                  <input id="city" class="field" required data-testid="city" autocomplete="address-level2" />
+                  <p class="field-error" id="err-city"></p>
+                </div>
+                <div>
+                  <label class="field-label" for="zip">Postal code</label>
+                  <input id="zip" class="field" required data-testid="zip" autocomplete="postal-code" inputmode="numeric" />
+                  <p class="field-error" id="err-zip"></p>
+                </div>
+                <div>
+                  <label class="field-label" for="country">Country</label>
+                  <select id="country" class="field" data-testid="country">
+                    <option>Pakistan</option><option>UAE</option><option>UK</option><option>USA</option><option>Canada</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="notes">Order notes (optional)</label>
+                <textarea id="notes" rows="3" class="field" data-testid="notes" placeholder="Anything we should know? Gate code, gift note…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="bg-white p-6 lg:p-8 rounded-2xl border border-sky-100">
+            <h3 class="font-serif text-2xl mb-5">Payment</h3>
+            <div class="space-y-3">
+              <label class="flex items-center gap-3 p-4 border border-sky-200 rounded-xl cursor-pointer has-[:checked]:bg-sky-50 has-[:checked]:border-sky-500" data-testid="pay-cod">
+                <input type="radio" name="payment" value="cod" checked class="accent-sky-600" />
+                <i data-lucide="banknote" style="color:#0284c7"></i>
+                <div class="flex-1">
+                  <p class="font-semibold">Cash on Delivery</p>
+                  <p class="text-xs text-slate-500">Pay when your order arrives</p>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-4 border border-sky-200 rounded-xl cursor-pointer has-[:checked]:bg-sky-50 has-[:checked]:border-sky-500" data-testid="pay-card">
+                <input type="radio" name="payment" value="card" class="accent-sky-600" />
+                <i data-lucide="credit-card" style="color:#0284c7"></i>
+                <div class="flex-1">
+                  <p class="font-semibold">Credit / Debit Card</p>
+                  <p class="text-xs text-slate-500">Visa, Mastercard, AmEx</p>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-4 border border-sky-200 rounded-xl cursor-pointer has-[:checked]:bg-sky-50 has-[:checked]:border-sky-500" data-testid="pay-bank">
+                <input type="radio" name="payment" value="bank" class="accent-sky-600" />
+                <i data-lucide="building-2" style="color:#0284c7"></i>
+                <div class="flex-1">
+                  <p class="font-semibold">Bank Transfer</p>
+                  <p class="text-xs text-slate-500">We'll share account details</p>
+                </div>
+              </label>
+            </div>
+
+            <div id="card-fields" style="display:none" class="grid sm:grid-cols-2 gap-4 mt-5">
+              <div class="sm:col-span-2">
+                <label class="field-label" for="card">Card number</label>
+                <input id="card" class="field" placeholder="1234 5678 9012 3456" data-testid="card" inputmode="numeric" />
+                <p class="field-error" id="err-card"></p>
+              </div>
+              <div>
+                <label class="field-label" for="exp">Expiry (MM/YY)</label>
+                <input id="exp" class="field" placeholder="08/28" data-testid="exp" />
+                <p class="field-error" id="err-exp"></p>
+              </div>
+              <div>
+                <label class="field-label" for="cvv">CVV</label>
+                <input id="cvv" class="field" placeholder="123" data-testid="cvv" inputmode="numeric" maxlength="4" />
+                <p class="field-error" id="err-cvv"></p>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full !py-4 text-base" data-testid="place-order-btn">
+            Place order <i data-lucide="check-circle" style="width:18px;height:18px"></i>
+          </button>
+        </form>
+
+        <!-- Sticky checkout summary populated from cart data -->
+        <aside class="bg-white p-6 rounded-2xl border border-sky-100 self-start lg:sticky lg:top-24">
+          <h3 class="font-serif text-2xl mb-4">Your order</h3>
+          <div id="co-items" class="divide-y divide-sky-100"></div>
+          <div class="mt-5 pt-5 border-t border-sky-100 space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-slate-600">Subtotal</span><span id="co-subtotal">Rs. 0</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">Shipping</span><span id="co-shipping">—</span></div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-sky-100 flex justify-between items-baseline">
+            <span class="font-semibold">Total</span>
+            <span id="co-total" class="font-serif text-2xl font-semibold text-sky-700">Rs. 0</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared site footer injected by js/main.js -->
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
